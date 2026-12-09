@@ -17,7 +17,7 @@
 *page3|
 　...... Pourtant, récemment, un type m'a répété ces absurdités.
 　Je savais que mes critères de jugement ne correspondaient pas à ceux des autres, mais je fus quand même légèrement choquée de me le faire remarquer par une personne que je venais à peine de rencontrer.
-　En plus, la similitude allait jusqu'à la tournure de phrase employée, si bien qu'à ce moment-là, cela m'avait provoqué un accès de colère et fait perdre le contrôle de moi-même.
+　En plus, la similitude allait jusqu'à la tournure de phrase employée, si bien qu'à ce moment-là, cela avait provoqué chez moi un accès de colère qui m'avait fait perdre le contrôle de moi-même.
 *page4|
 　...... Jusqu'à présent, seules deux personnes m'ont fait cette remarque, lui inclus.
 　Cela dit, ma sœur n'en pensait probablement pas moins :
@@ -27,7 +27,7 @@
 　Malgré tous mes agissements, mes choix, mes actions tyranniques ou philanthropiques découlant de mon sens du bien et du mal,
 　on se demande encore si je fais passer ma personne avant les autres ?
 　Évidemment ! Quoi qu'il arrive, je ne pourrai jamais choisir de me sacrifier pour autrui.
-　Mais le fait de pouvoir rester moi-même, alors que je savais que ce n'était qu'obsessions et bouffonneries, faisait de moi quelqu'un de fort d'après eux.
+　Mais le fait de pouvoir rester moi-même, alors que j'avais conscience de mon côté solitaire et guignolesque, faisait de moi quelqu'un de fort d'après eux.
 *page6|
 　La jeune moi ne pouvait qu'être perplexe.
 　J'étais tout simplement incapable de trouver une autre façon d'être.
@@ -71,7 +71,7 @@
 *page14|
 「Tu n'as pas dormi, n'est-ce pas ? Ta peau est gercée.」
 「...... J'ai essayé. Mais j'ai l'impression que je ne pourrai pas tant que je n'aurai pas neutralisé le poison que m'a fait ingérer Tōko.
-　Le manque de sommeil n'a pas grande importance dans ces moments-là.」
+　Une douleur modérée n'est cependant pas grand-chose en un moment pareil.」
 *page15|
 　Tout en entendant ces paroles inhabituelles pour sa partenaire, Aoko regagnait de plus en plus ses sensations.
 　Dans sa situation, un compagnon d'armes se révélait plus réconfortant qu'un voisin inquiet pour elle.

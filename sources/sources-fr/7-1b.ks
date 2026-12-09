@@ -74,7 +74,7 @@
 　Dans l'arrière-cour du manoir Kuonji,
 　alors que le soleil s'apprêtait à se coucher, une légère ombre s'affairait en bordure des bois.
 *page18|
-　Celle-ci, tout en parcourant la forêt du regard, ramassait des sacs en plastique enfouis sous les touffes d'herbe ou une bicyclette abandonnée illégalement, taillait de temps en temps les branches d'arbre abîmées, et se hasardait entre autres à débroussailler.
+　Celle-ci, tout en parcourant la forêt du regard, ramassait des sacs en plastique enfouis sous les touffes d'herbe ou une bicyclette abandonnée illégalement, consolidait de temps en temps des branches d'arbre sur le point de se rompre et abattait même carrément quelques arbres.
 *page19|
 「Hm, c'est désolant.」
 　Il s'agissait probablement du fait de l'un des individus vivant dans le manoir.
@@ -151,8 +151,8 @@ Ce soir, j'irai la rejoindre au portail, puis nous reviendrons ensemble au manoi
 「Ils se rapprocheraient vraiment d'une chose visiblement dangereuse par simple gourmandise ?」
 *page37|
 「C'est vrai, mais cela dépend des circonstances.
-　Même les animaux céderaient à la tentation s'ils meurent de faim.
-　Si jamais ils tombent dans ce piège, il n'y a que leurs pattes qui seraient blessées, et même s'ils savent que c'est dangereux, ils préfèrent peut-être manger en connaissant les risques plutôt que de mourir de faim.」
+　Même les animaux céderaient à la tentation s'ils mouraient de faim.
+　Si jamais ils tombaient dans ce piège, il n'y aurait que leurs pattes qui seraient blessées, et même s'ils savaient que c'est dangereux, ils préfèreraient peut-être manger en connaissant les risques plutôt que de mourir de faim.」
 *page38|
 　...... Oui.
 　Quand bien même un chasseur viendrait leur donner la mort, il leur était impossible de résister à la faim.
