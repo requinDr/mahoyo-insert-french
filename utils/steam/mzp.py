@@ -5,11 +5,13 @@
 #    0x800 bytes), then the entries aligned on 8 bytes;
 #  - entry 0: width, height, tile size, tile counts, type, crop, (shared palette,) then one
 #    byte per tile: 0 empty (not drawn by the engine), 1 with transparency, 2 opaque;
-#  - next entries: one tile each, compressed with MZX. Two kinds of images:
+#  - next entries: one tile each, compressed with MZX. Three kinds of images:
 #    - HEP (0x0C): each tile holds a header, one palette index per pixel and its own RGBA
 #      palette of 256 colors (7-bit alpha); tiles overlap their neighbours by one pixel (crop);
 #    - shared palette (0x01, 8 bits): the palette follows the header in entry 0 and each tile
-#      holds only the indices; changed colors take the closest one of this palette.
+#      holds only the indices; changed colors take the closest one of this palette;
+#    - planes (0x0B, depth 0x14): no palette, 4 planes of one byte per pixel: 3 for the color,
+#      then the 8-bit alpha. Only black images are supported (end credits: color planes at 0).
 #
 # Only the tiles whose pixels change are encoded again, the others are kept as they are.
 import struct
@@ -25,6 +27,8 @@ DELTA_MAGIC = b"MZPDELTA"
 HEP_HEADER_SIZE = 0x20
 HEP_TYPE = 0x0C
 PALETTE_TYPE = 0x01
+PLANES_TYPE = 0x0B
+PLANES_DEPTH = 0x14
 PALETTE_8BIT = (0x01, 0x11, 0x91)  # 8-bit depths; 0x11 and 0x91: palette blocks swapped
 PALETTE_SIZE = 1024
 EMPTY_TILE, TRANSPARENT_TILE, OPAQUE_TILE = 0, 1, 2
@@ -247,6 +251,23 @@ def _shared_palette(header: bytes, depth: int) -> np.ndarray:
 	return palette
 
 
+def _planes_decode(tile: bytes, width: int, height: int) -> np.ndarray:
+	count = width * height
+	planes = np.frombuffer(tile, np.uint8, 4 * count)
+	if planes[:3 * count].any():
+		raise ValueError("unsupported .mzp image: color planes (type 0x0b) other than black")
+	pixels = np.zeros((height, width, 4), np.uint8)
+	pixels[:, :, 3] = planes[3 * count:].reshape(height, width)
+	return pixels
+
+
+def _planes_encode(tile: bytes, pixels: np.ndarray) -> bytes:
+	if pixels[pixels[:, :, 3] > 0][:, :3].any():
+		raise ValueError("this .mzp image (type 0x0b) only supports black, more or less transparent")
+	count = pixels.shape[0] * pixels.shape[1]
+	return tile[:3 * count] + pixels[:, :, 3].tobytes() + tile[4 * count:]
+
+
 def _tile_codec(entries: list[bytes]):
 	"""Image header, and functions decompressed tile -> RGBA pixels and
 	(decompressed tile, wanted pixels) -> decompressed tile."""
@@ -254,6 +275,8 @@ def _tile_codec(entries: list[bytes]):
 	_, _, tile_width, tile_height, _, _, kind, depth, _ = header
 	if kind == HEP_TYPE:
 		return header, (lambda tile: _hep_decode(tile, tile_width, tile_height)), _hep_encode
+	if kind == PLANES_TYPE and depth == PLANES_DEPTH:
+		return header, (lambda tile: _planes_decode(tile, tile_width, tile_height)), _planes_encode
 	if kind == PALETTE_TYPE:
 		palette = _shared_palette(entries[0], depth)
 		visible = palette.astype(np.float64)
@@ -269,7 +292,7 @@ def _tile_codec(entries: list[bytes]):
 			nearest = np.argmin(((shown[:, None, :] - visible[None, :, :]) ** 2).sum(2), axis=1)
 			return nearest[inverse.ravel()].astype(np.uint8).tobytes() + tile[tile_width * tile_height:]
 		return header, decode, encode
-	raise ValueError(f"unsupported .mzp image type: 0x{kind:02x}")
+	raise ValueError(f"unsupported .mzp image type: 0x{kind:02x} (depth 0x{depth:02x})")
 
 
 def encode_mzp_delta(original: bytes, image: Image.Image) -> bytes:
