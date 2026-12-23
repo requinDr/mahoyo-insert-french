@@ -1,5 +1,5 @@
 {
-	"_help": "Text drawn into the images shared by all languages; regenerate with: python generate_images.py [section…]. Each section is an edit (see EDITS in generate_images.py): {image: what to write} (number of an image shared by all languages, or name of an English image). Sheets: one entry per line, [underlined label or null, paragraph, paragraph…]. Map labels: room names left to right, floor names top to bottom. Outlined blocks: one list of lines per English text block, top to bottom. Text boxes: [left, top, right, bottom, text] around each English line to replace. Ploy arc titles: {lines top to bottom, scale of the letters relative to the English}.",
+	"_help": "Text drawn into the images shared by all languages; regenerate with: python generate_images.py [section…]. Each section is an edit (see EDITS in generate_images.py): {image: what to write} (number of an image shared by all languages, or name of an English image). Sheets: one entry per line, [underlined label or null, paragraph, paragraph…]. Map labels: room names left to right, floor names top to bottom. Outlined blocks: one list of lines per English text block, top to bottom. Text boxes: [left, top, right, bottom, text] around each English line to replace. Ploy arc titles: {lines top to bottom, scale of the letters relative to the English}. Help words: [word, left, top, right, bottom] in the order of the game, the rectangle being the room of the word in the help bar.",
 	"text_boxes": {
 		"conf_manual1": {
 			"font": "helvetica",
@@ -254,8 +254,39 @@
 	},
 	"glow_tabs": {
 		"archive_return": {"texts": ["Retour", "Retour", "Retour", "Retour"], "states": 1},
-		"archive_read": {"texts": ["Lire", "Lire", "Lire", "Lire"], "states": 1},
-		"btn_base0": {"texts": ["Audio", "Voix", "Textes", "Contrôles", "Détails des contrôles"], "states": 4}
+		"archive_read": {"texts": ["Lire", "Lire", "Lire", "Lire"], "states": 1}
+	},
+	"tab_grid": {
+		"btn_base0": {"texts": ["Audio", "Voix", "Textes", "Contrôles", "Détails des contrôles", "Licences"], "states": 4,
+		              "left": 5, "pitch": [272, 90], "spacing": 0}
+	},
+	"help_words": {
+		"help_txt": [
+			["Retour", 4, 194, 75, 222],
+			["OK", 223, 194, 262, 222],
+			["Se déplacer", 4, 130, 127, 158],
+			["Annuler", 305, 162, 387, 190],
+			["Jouer", 155, 194, 217, 222],
+			["Changer", 118, 162, 208, 190],
+			["Réinitialiser", 257, 130, 373, 158],
+			["Sauvegarder", 375, 66, 505, 94],
+			["Charger", 214, 162, 299, 190],
+			["Enregistrer la voix", 192, 66, 369, 94],
+			["Écouter la voix", 356, 98, 504, 126],
+			["Saut rapide", 133, 130, 251, 158],
+			["Déplacer le curseur", 249, 34, 441, 62],
+			["Changer de page", 4, 98, 178, 126],
+			["Changer de personnage", 4, 34, 243, 62],
+			["Lecture continue", 184, 98, 350, 126],
+			["Supprimer", 379, 130, 487, 158],
+			["Jouer (maintenir : en continu)", 4, 2, 287, 30],
+			["Supprimer", 4, 162, 112, 190],
+			["Copier", 393, 162, 465, 190],
+			["Changer de musique", 293, 2, 501, 30],
+			["Stop", 447, 34, 500, 62],
+			["Changer la boucle", 4, 66, 186, 94],
+			["Défiler", 81, 194, 149, 222]
+		]
 	},
 	"option_labels": {
 		"conf_stxt01": {"texts": ["Bas", "Haut"], "rows": 2},

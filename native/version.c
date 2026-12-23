@@ -206,17 +206,35 @@ static void write_memory(void *address, const void *data, SIZE_T size) {
 
 /* ---------- Line breaks and spacing: Latin letters handled like ASCII ---------- */
 
-/* The engine (Steam version 1.1, timestamp 0x658e4f20) cuts lines into words made only
+/* The engine (Steam build 27223256, timestamp 0x6afe87d0) cuts lines into words made only
  * of printable ASCII: any accented letter ends the word, hence breaks like "vé|ritable".
- * This function is replaced. */
+ * The loop copying a word, in the middle of the function that lays out the text, is
+ * replaced by a call to copy_word. */
 static const BYTE original_copy_word[] = {
-    0x48, 0x89, 0x5c, 0x24, 0x08, 0x33, 0xdb, 0x4c, 0x8b, 0xd9, 0x44, 0x8b, 0xd3, 0x48, 0x2b, 0xd1,
-    0x48, 0x8b, 0xc1, 0x0f, 0x1f, 0x40, 0x00, 0x66, 0x0f, 0x1f, 0x84, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x44, 0x0f, 0xb7, 0x0c, 0x02, 0x45, 0x8d, 0x41, 0xdf, 0x66, 0x41, 0x83, 0xf8, 0x1a, 0x76, 0x0a,
-    0x41, 0x8d, 0x49, 0xc3, 0x66, 0x83, 0xf9, 0x41, 0x77, 0x0d, 0x41, 0xff, 0xc2, 0x66, 0x44, 0x89,
-    0x08, 0x48, 0x83, 0xc0, 0x02, 0xeb, 0xd9, 0x49, 0x63, 0xca, 0x41, 0x8b, 0xc2, 0x66, 0x41, 0x89,
-    0x1c, 0x4b, 0x48, 0x8b, 0x5c, 0x24, 0x08, 0xc3,
+    0x45, 0x8b, 0xc3,              /* mov r8d, r11d (0): length */
+    0x41, 0x8b, 0xdb,              /* mov ebx, r11d: length too */
+    0x4c, 0x8b, 0x55, 0xf8,        /* mov r10, [rbp-8]: word */
+    0x49, 0x8b, 0xd2, 0x48, 0x8b, 0xfe, 0x49, 0x2b, 0xfa,  /* rsi: text */
+    0x0f, 0xb7, 0x0c, 0x17, 0x8d, 0x41, 0xdf, 0x66, 0x83, 0xf8, 0x1a, 0x76, 0x09,
+    0x8d, 0x41, 0xc3, 0x66, 0x83, 0xf8, 0x41, 0x77, 0x0f, 0x66, 0x89, 0x0a, 0x41, 0xff, 0xc0,
+    0x48, 0xff, 0xc3, 0x48, 0x83, 0xc2, 0x02, 0xeb, 0xdb,
+    0x44, 0x89, 0x45, 0x94,        /* mov [rbp-0x6c], r8d */
+    0x66, 0x45, 0x89, 0x1c, 0x5a,  /* mov word ptr [r10+rbx*2], r11w */
 };
+/* Same registers and variables at the end. A call just before has already cleared the
+ * volatile registers, and the function keeps the stack ready for its own calls. */
+static const BYTE call_copy_word[] = {
+    0x48, 0x8b, 0x4d, 0xf8,        /* mov rcx, [rbp-8] */
+    0x48, 0x8b, 0xd6,              /* mov rdx, rsi */
+    0x48, 0xb8, 0, 0, 0, 0, 0, 0, 0, 0,  /* mov rax, copy_word */
+    0xff, 0xd0,                    /* call rax */
+    0x44, 0x8b, 0xc0,              /* mov r8d, eax */
+    0x8b, 0xd8,                    /* mov ebx, eax */
+    0x89, 0x45, 0x94,              /* mov [rbp-0x6c], eax */
+    0x4c, 0x8b, 0x55, 0xf8,        /* mov r10, [rbp-8] */
+    0x45, 0x33, 0xdb,              /* xor r11d, r11d */
+};
+#define CALL_TARGET 9  /* position of the address of copy_word */
 
 static BOOL is_word_character(uint16_t c) {
     if (c >= 0x21 && c <= 0x7e) return c != '<';  /* original rule; '<' opens a tag */
@@ -252,42 +270,40 @@ static int copy_word(uint16_t *word, const uint16_t *text) {
 
 /* Letter spacing: the engine applies the spacing of ideographs from U+0080 on. The
  * threshold becomes U+0250, the same way in measuring and in drawing. */
-static const BYTE measure_spacing_before[] = {0x81, 0xff, 0x80, 0x00, 0x00, 0x00,        /* cmp edi, 0x80 */
+static const BYTE measure_spacing_before[] = {0x81, 0xfb, 0x80, 0x00, 0x00, 0x00,        /* cmp ebx, 0x80 */
                                               0x73, 0x07, 0xf3, 0x0f, 0x10, 0x70, 0x64};
-static const BYTE measure_spacing_after[] = {0x81, 0xff, 0x50, 0x02, 0x00, 0x00,         /* cmp edi, 0x250 */
+static const BYTE measure_spacing_after[] = {0x81, 0xfb, 0x50, 0x02, 0x00, 0x00,         /* cmp ebx, 0x250 */
                                              0x73, 0x07, 0xf3, 0x0f, 0x10, 0x70, 0x64};
-static const BYTE render_spacing_before[] = {0x41, 0x81, 0xfd, 0x80, 0x00, 0x00, 0x00,   /* cmp r13d, 0x80 */
+static const BYTE render_spacing_before[] = {0x41, 0x81, 0xfe, 0x80, 0x00, 0x00, 0x00,   /* cmp r14d, 0x80 */
                                              0x73, 0x07, 0xf3, 0x0f, 0x10, 0x4f, 0x64};
-static const BYTE render_spacing_after[] = {0x41, 0x81, 0xfd, 0x50, 0x02, 0x00, 0x00,    /* cmp r13d, 0x250 */
+static const BYTE render_spacing_after[] = {0x41, 0x81, 0xfe, 0x50, 0x02, 0x00, 0x00,    /* cmp r14d, 0x250 */
                                             0x73, 0x07, 0xf3, 0x0f, 0x10, 0x4f, 0x64};
 
 /* Words of 5 letters or more: the engine subtracts from their measured width an
  * estimate based on the letter count, tuned for English. French words then look shorter
  * than they are and run off the right. The jump that skips this becomes unconditional. */
-static const BYTE long_word_before[] = {0x85, 0xdb, 0x0f, 0x84, 0x82, 0x03, 0x00, 0x00,
-                                        0x83, 0xbd, 0xc8, 0x1b, 0x00, 0x00, 0x00,
-                                        0x0f, 0x84, 0x60, 0x03, 0x00, 0x00};  /* je (no subtraction) */
-static const BYTE long_word_after[] = {0x85, 0xdb, 0x0f, 0x84, 0x82, 0x03, 0x00, 0x00,
-                                       0x83, 0xbd, 0xc8, 0x1b, 0x00, 0x00, 0x00,
-                                       0xe9, 0x61, 0x03, 0x00, 0x00, 0x90};   /* jmp, same target */
+static const BYTE long_word_before[] = {0x83, 0xbd, 0xa8, 0x1d, 0x00, 0x00, 0x00,  /* cmp [rbp+0x1da8], 0 */
+                                        0x0f, 0x84, 0xf2, 0x02, 0x00, 0x00};  /* je (no subtraction) */
+static const BYTE long_word_after[] = {0x83, 0xbd, 0xa8, 0x1d, 0x00, 0x00, 0x00,
+                                       0xe9, 0xf3, 0x02, 0x00, 0x00, 0x90};   /* jmp, same target */
 
 /* Labels of the settings sliders ("Lent ... Rapide"): the engine composes the image (two
  * labels of 122 px side by side) into a texture of 1132 px, the right label at x = 1010,
  * but draws only 1100 px of it: only 90 px of the right label showed. The two sliders using
  * it now draw the whole texture (mov edx, 1100 -> 1132 before the call that builds their
  * rectangles; the call, different for each, makes the pattern unique). */
-static const BYTE slider_label1_before[] = {0xba, 0x4c, 0x04, 0x00, 0x00, 0x48, 0x8d, 0x4d, 0x68,
-                                            0xe8, 0x2e, 0xb6, 0x03, 0x00};
-static const BYTE slider_label1_after[] = {0xba, 0x6c, 0x04, 0x00, 0x00, 0x48, 0x8d, 0x4d, 0x68,
-                                           0xe8, 0x2e, 0xb6, 0x03, 0x00};
-static const BYTE slider_label2_before[] = {0xba, 0x4c, 0x04, 0x00, 0x00, 0x48, 0x8d, 0x4d, 0x68,
-                                            0xe8, 0x21, 0x95, 0x03, 0x00};
-static const BYTE slider_label2_after[] = {0xba, 0x6c, 0x04, 0x00, 0x00, 0x48, 0x8d, 0x4d, 0x68,
-                                           0xe8, 0x21, 0x95, 0x03, 0x00};
+static const BYTE slider_label1_before[] = {0xba, 0x4c, 0x04, 0x00, 0x00, 0x48, 0x8d, 0x4d, 0x60,
+                                            0xe8, 0x2d, 0xcd, 0x03, 0x00};
+static const BYTE slider_label1_after[] = {0xba, 0x6c, 0x04, 0x00, 0x00, 0x48, 0x8d, 0x4d, 0x60,
+                                           0xe8, 0x2d, 0xcd, 0x03, 0x00};
+static const BYTE slider_label2_before[] = {0xba, 0x4c, 0x04, 0x00, 0x00, 0x48, 0x8d, 0x4d, 0x60,
+                                            0xe8, 0x12, 0xad, 0x03, 0x00};
+static const BYTE slider_label2_after[] = {0xba, 0x6c, 0x04, 0x00, 0x00, 0x48, 0x8d, 0x4d, 0x60,
+                                           0xe8, 0x12, 0xad, 0x03, 0x00};
 
 typedef struct { const BYTE *before; const BYTE *after; size_t size; BYTE *address; } code_patch;
 static code_patch code_patches[] = {
-    {original_copy_word, NULL, sizeof(original_copy_word), NULL},  /* jumps to copy_word */
+    {original_copy_word, NULL, sizeof(original_copy_word), NULL},  /* call_copy_word */
     {measure_spacing_before, measure_spacing_after, sizeof(measure_spacing_before), NULL},
     {render_spacing_before, render_spacing_after, sizeof(render_spacing_before), NULL},
     {long_word_before, long_word_after, sizeof(long_word_before), NULL},
@@ -324,10 +340,12 @@ static void apply_code_patches(void) {
         if (code_patches[i].after) {
             write_memory(code_patches[i].address, code_patches[i].after, code_patches[i].size);
         } else {
-            BYTE jump[14] = {0xff, 0x25, 0, 0, 0, 0};  /* jmp qword ptr [rip] */
+            BYTE code[sizeof(original_copy_word)];
             void *target = (void *)copy_word;
-            memcpy(jump + 6, &target, sizeof(target));
-            write_memory(code_patches[i].address, jump, sizeof(jump));
+            memset(code, 0x90, sizeof(code));  /* nop after the call */
+            memcpy(code, call_copy_word, sizeof(call_copy_word));
+            memcpy(code + CALL_TARGET, &target, sizeof(target));
+            write_memory(code_patches[i].address, code, sizeof(code));
         }
     }
 }
@@ -340,7 +358,8 @@ static const char *const shared_names[][2] = {
 };
 
 /* script_text_en.ctd -> script_text_fr.ctd, FONT_en_H00.mzp -> FONT_fr_H00.mzp,
- * Font010000.ccit -> Font040000.ccit... only if the archive holds the result. */
+ * Font010000.ccit -> Font090000.ccit (the game uses 00 to 04)... only if the archive holds
+ * the result. */
 static BOOL french_name(const wchar_t *name, size_t length, char *result) {
     if (length >= HFA_NAME_SIZE) return FALSE;
     for (size_t i = 0; i < length; ++i) {
@@ -356,7 +375,7 @@ static BOOL french_name(const wchar_t *name, size_t length, char *result) {
     }
     BOOL changed = FALSE;
     if (strncmp(result, "Font010", 7) == 0) {
-        result[5] = '4';
+        result[5] = '9';
         changed = TRUE;
     }
     for (char *p = result; (p = strstr(p, "_en")) != NULL; p += 3) {
@@ -662,48 +681,54 @@ static void start_scenes(void) {
 #define MENU_READ 6
 static WNDPROC game_window_proc;
 
-/* "Read" button of the archive menu: the id and number of the episode go to the request
- * (int[3]: requested, id, number), then the menu goes to MENU_READ (int[2]: state, 0), at the
- * end of which the game runs LAUNCHER for the request. */
-static const BYTE read_button[] = {0x8b, 0x48, 0x5c,                    /* mov ecx, [rax+0x5c] */
-                                   0x89, 0x0d, 0, 0, 0, 0,              /* mov [number], ecx */
-                                   0x44, 0x89, 0x35, 0, 0, 0, 0,        /* mov [requested], r14d */
-                                   0x45, 0x33, 0xc0, 0x41, 0x8d, 0x50, 0x06,
-                                   0x48, 0x8d, 0x0d, 0, 0, 0, 0};       /* lea rcx, [menu] */
+/* "Read" button of the archive menu: the id and number of the episode are noted, a flag
+ * requests the reading, then the menu goes to MENU_READ (int[2]: state, 0), at the end of
+ * which the game runs LAUNCHER for the request. */
+static const BYTE read_button[] = {0x8b, 0x44, 0x11, 0x58,              /* mov eax, [rcx+rdx+0x58] */
+                                   0x89, 0x05, 0, 0, 0, 0,              /* mov [id], eax */
+                                   0x8b, 0x44, 0x11, 0x5c,              /* mov eax, [rcx+rdx+0x5c] */
+                                   0x89, 0x05, 0, 0, 0, 0,              /* mov [number], eax */
+                                   0x44, 0x89, 0x3d, 0, 0, 0, 0,        /* mov [requested], r15d */
+                                   0x48, 0xc7, 0x05, 0, 0, 0, 0,        /* mov qword ptr [menu], MENU_READ */
+                                   MENU_READ, 0, 0, 0};
+static struct { volatile int32_t *id, *number, *requested, *menu; } archive_menu;
 
-static BYTE *rip_target(BYTE *displacement) {
-    return displacement + 4 + *(int32_t *)displacement;
+/* Variable of an instruction: its displacement counts from the end of the instruction. */
+static volatile int32_t *rip_target(const BYTE *displacement, int bytes_after) {
+    int32_t offset;
+    memcpy(&offset, displacement, sizeof(offset));
+    return (volatile int32_t *)(displacement + 4 + bytes_after + offset);
 }
 
-static BOOL find_read_button(volatile int32_t **request, volatile int32_t **menu) {
+static BOOL find_read_button(void) {
     IMAGE_SECTION_HEADER *text = section(".text");
     if (!text) return FALSE;
-    BYTE *p = game + text->VirtualAddress, *end = p + text->Misc.VirtualSize - sizeof(read_button);
+    const BYTE *p = game + text->VirtualAddress, *end = p + text->Misc.VirtualSize - sizeof(read_button);
     for (; p <= end; ++p) {
         size_t i = 0;
-        while (i < sizeof(read_button) && (p[i] == read_button[i] || (read_button[i] == 0 && i >= 5))) ++i;
+        while (i < sizeof(read_button) && (p[i] == read_button[i] || read_button[i] == 0)) ++i;
         if (i < sizeof(read_button)) continue;
-        int32_t *found = (int32_t *)rip_target(p + 12);
-        if (rip_target(p + 5) != (BYTE *)(found + 2)) return FALSE;  /* unknown version */
-        *request = found;
-        *menu = (volatile int32_t *)rip_target(p + 26);
+        archive_menu.id = rip_target(p + 6, 0);
+        archive_menu.number = rip_target(p + 16, 0);
+        archive_menu.requested = rip_target(p + 23, 0);
+        archive_menu.menu = rip_target(p + 30, 4);
         return TRUE;
     }
     return FALSE;
 }
 
 static void read_hidden_scene(void) {
-    static volatile int32_t *request, *menu;
     AcquireSRWLockShared(&scenes_lock);
     const BOOL archive = strcmp(current_scene, "archive_background.cbg") == 0;
     ReleaseSRWLockShared(&scenes_lock);
-    if (!archive || (!menu && !find_read_button(&request, &menu)) || menu[0] != MENU_IDLE) return;
+    if (!archive || (!archive_menu.menu && !find_read_button()) ||
+        archive_menu.menu[0] != MENU_IDLE) return;
     InterlockedExchange(&hidden_armed, 1);
-    request[1] = FIRST_EPISODE;
-    request[2] = 1;
-    request[0] = 1;
-    menu[1] = 0;
-    menu[0] = MENU_READ;
+    *archive_menu.id = FIRST_EPISODE;
+    *archive_menu.number = 1;
+    *archive_menu.requested = 1;
+    archive_menu.menu[1] = 0;
+    archive_menu.menu[0] = MENU_READ;
 }
 
 static LRESULT CALLBACK hidden_scene_window_proc(HWND window, UINT message, WPARAM w, LPARAM l) {
@@ -1079,7 +1104,7 @@ static BOOL WINAPI hook_ReadFile(HANDLE handle, LPVOID buffer, DWORD size, LPDWO
     return result;
 }
 
-/* TEXT/5 resource: system texts (CSV ja,en,zc,zt; French takes the en column). */
+/* TEXT/5 resource: system texts (CSV ja,en,zc,zt,ko; French takes the en column). */
 static const char text5_marker = 0;
 #define TEXT5_HANDLE ((HRSRC)&text5_marker)
 

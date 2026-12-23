@@ -204,7 +204,7 @@ But 'peculiar?' She didn't have the slightest idea what that meant.
   This wasn't the time to get distracted by more concerns.
   The fact remained that this conversation was all the "peculiar" she could handle, and she needed more information. She was already beginning to fantasize about saying no and curling up in her warm bed at home.
 "I have a question."
-"Yes? Ah, he's a second-year  student like you. He's well-behaved and a good listener. He's not the most energetic individual, but that just means he'll be easier to get along with, right?
+"Yes? Ah, he's a second-year student like you. He's well-behaved and a good listener. He's not the most energetic individual, but that just means he'll be easier to get along with, right?
   He's not in the same homeroom class as you, but I'm sure you'll get along just-"
 "I'll be the judge of that when I actually meet him.
   And none of that answered my question: why me?"
@@ -962,7 +962,7 @@ Though I'll add that I shuffled the circulation codes as a precaution."
 "I couldn't care less about him. I'm just worried he'll screw up somehow."
   What she was really worried about was having to clean up that mess if and when it happened.
   That had to be it.
-  If not, it would mean she had no real idea why she could not get him out of his head.
+  If not, it would mean she had no real idea why she could not get him out of her head.
 "Well, he was a weirdo all right. You two would probably hit it off great."
 "Another world in the mountains doesn't sound so bad."
   But from her eyes it was clear that the question of whether they would get along was irrelevant, given that they would never meet in the first place.
@@ -1510,7 +1510,7 @@ London Bridge is broken down,
   Talking pigs were one thing.
   Even having one's arms chomped off was in the realm of occupational hazard.
   In an instant, the wood was enveloped in a dense wave of magical energy.
-Though vexing, it was still impressive.
+^Though vexing, it was still impressive.
   None of these facts were particularly extraordinary.
   These rare familiars, their bizarre attack, the sheer innate magical energy to overwhelm others...
   He had experience with all these things.
@@ -1922,7 +1922,7 @@ I'm Hanazawa. What's your name?"
 "Yes...
 You're really sharp, Ms. Hanazawa. You seem to be pretty good at guessing things about me."
 "It's called deductive reasoning, silly.
-  This town doesn't have much to do for fun, certainly not enough that a kid like you would need to work this much. Normally, you'd just need one job to cover spending money. You don't seem like the materialistic type, either
+  This town doesn't have much to do for fun, certainly not enough that a kid like you would need to work this much. Normally, you'd just need one job to cover spending money. You don't seem like the materialistic type, either.
   Which leaves living expenses as the only wholesome reason for working this hard, right?
 Hmm. Then again, it isn't very 'wholesome' for a student to be paying for his own room, board, and tuition."
 "Not necessarily.
@@ -2573,7 +2573,7 @@ Whether true or not, the incident Soujyuro had described was disturbing.
   That would ultimately mean that one of our school's students killed someone in the park last night and that neither of the parties involved were... normal."
   As a newcomer to town, Soujyuro assumed that everyone his age was a student at this school. For better or worse, he was right.
 "One of them was equipped with a flamethrower, while the other...
- ...had a naginata... or at least a bladed weapon resembling one that was a good few feet in length."
+ had a naginata... or at least a bladed weapon resembling one that was a good few feet in length."
   Soujyuro bobbed his head up and down as he listened to the disbelief in Tobimaru's voice. Hearing it repeated by someone else, he could see how someone might think he was taking them for a ride.
 "Look, I'm not crazy, it really did happen like I said."
 "Give it to me straight, Soujyuro. You're pulling my leg, aren't you?"
@@ -3005,7 +3005,7 @@ Tobimaru raised his hands in mock surrender―a gesture reserved only for the tr
   The question suddenly popped into Soujyuro's head.
   He decided he would ask next time, and stood up from his chair. A long streak of light blazed by, announcing the arrival of the next train.
   Let me tell you...
- ...how the events of yesterday transpired.
+ how the events of yesterday transpired.
   "On moonless nights, you must never look back."
   Was it a lesson or was it a warning?
   It was so very long ago. At the time, I could not have imagined what I, what my very being, would become.
@@ -3023,7 +3023,7 @@ Tobimaru raised his hands in mock surrender―a gesture reserved only for the tr
   In hindsight, I later understood that the indescribable anxiety I felt was the dread of certain death.
 "
 ...Hey diddle diddle, the cat and the fiddle,
-  The cow jumped over the moon,
+  The cow jump'd over the moon,
   The little dog laugh'd..."
   ...How much time has passed since that night?
   It lingered deep in the recesses of my mind where childhood memories are kept.
@@ -3848,7 +3848,7 @@ Aoko addressed them all.
   Someone gives you a gun and tells you to shoot one of them.
   The one on the right is a lion. The one on the left is a kitten. What do you do?"
   It was a fable-like moral dilemma,
-  especially the way in which it  was cruel and rather preachy.
+  especially the way in which it was cruel and rather preachy.
   The kind that if you thought too hard about, you would never find an answer.
   Soujyuro answered quickly and calmly.
 "I don't think I'd shoot at all. You asked me what I'd do, right? And, come on, all three of us are starving."
@@ -4415,7 +4415,7 @@ an avatar of the night who would allow no witnesses.
   Together, they transformed from entertainment into an uncanny realm from which those who dared to step within could never leave.
   In a similar sense,
   Kitsy's Mystery Tour Castle was the park's very own otherworld.
-  Indeed, five percent of visitors  ended up requesting staff assistance to get out.
+  Indeed, five percent of visitors ended up requesting staff assistance to get out.
   Modeled after European castles, it was greater than a football field in length, and the interior was further split into three floors.
   Two floors above ground and one below, lined with mirrors from top to bottom, equal parts complex and vast. The maze demanded at least thirty minutes even from veterans.
   One visit was all it took to be struck by catoptrophobia for hours. It was this labyrinth that now stood in Soujyuro's way. 
@@ -5177,7 +5177,7 @@ Doing so turned her arm into an improvised weapon like a hammer or bat. Assuming
   The puppet's view of the world around it did not stem from visual feedback, but from mapping the topography of its surroundings.
   In theory, it was the same as a bat's echolocation. The environment could be measured based on the emission and return of high-frequency sound waves.
   Those chants served as sensor pulses. As far as the puppet was concerned, the mirrors were no better than transparent panes, making even the thought of an ambush laughable.
-(...The closer it gets, the more it's able to sense me.  I'd really rather fight it at a distance, but... if it's shooting Gandr, it's probably got at least a Finn Shot up its sleeve, too.)
+(...The closer it gets, the more it's able to sense me. I'd really rather fight it at a distance, but... if it's shooting Gandr, it's probably got at least a Finn Shot up its sleeve, too.)
   Gandr was Scandinavian in origin and, considering its simplicity, highly versatile. It was most effective at impairing a target's health by pointing a finger.
   As a single-action magecraft, it was limited to only causing illness, but there was a secret technique said to be the greatest mastery of the Gandr Shot...
   The Finn Shot.
@@ -5193,7 +5193,7 @@ Doing so turned her arm into an improvised weapon like a hammer or bat. Assuming
   Quietly, using everything she could to clamp down on the feeling, Aoko faced her all-too-familiar illusion.
   She clenched her teeth to keep them from making a deafening clatter.
   But there, the sensation of fingers crawling up her neck. Behind her the specter stared and laughed.
-  This alone made Aoko want to bolt. On top of it all, when Aoko tried to mentally simulate the coming fight,, she estimated a two in ten chance of dying in the first five seconds.
+  This alone made Aoko want to bolt. On top of it all, when Aoko tried to mentally simulate the coming fight, she estimated a two in ten chance of dying in the first five seconds.
   ...Twenty percent. At times, her predictions were harsher than reality.
   If Aoko fought the puppet ten times, she would die twice. She could not stop herself from visualizing her own corpse.
 "..."
@@ -5770,7 +5770,7 @@ This is it. This is your last chance. Think it through. You should be running."
   Soujyuro Sizuki was indeed incomprehensible, to be able to work unconditionally with someone who was trying to kill him.
   But she felt as though she'd finally grasped a sliver of his true nature.
   Tobimaru and the others' assessment of him was correct...
- ...as vexing as it was to her to admit.
+ as vexing as it was to her to admit.
 "Even though I can't stand you... You sure are a dip, you know."
   He laughed at her sour grumbling. At this point, he was used to her insults.
   Their clash of wills ended here.
@@ -6090,7 +6090,7 @@ This fatigue was likely why Aoko had stressed that Soujyuro's role was more dang
   Her brain went numb from the pain and impact.
   Her nerves putrefied from end to end.
   But her Magic Crest revived them all by force.
-"Ah...  Gah...!"
+"Ah... Gah...!"
 (Ice? It was blocked by ice!)
   Even though her vision had gone white, she could still see it.
   Swallowing the blood in her mouth, Aoko looked up with a scowl.
@@ -6854,7 +6854,7 @@ for directions to the train station.
   Chirp, cheep-cheep-cheep, chirp!
   The moment the blue bird descended into its master's field of vision, it made its high-pitched call.
   The girl listened expressionlessly to the report.
-"...No matter. Everything is going as  expected.
+"...No matter. Everything is going as expected.
   Even if she only knows how to shoot and destroy, the way Aoko uses magical energy is extraordinary. Hastily formed familiars are no match for her."
   The robin flapped its wings as it tweeted in response.
   Perhaps it was criticizing Alice for complimenting Aoko.
@@ -7946,7 +7946,7 @@ The one I gave you was disposable, and only made to isolate the subject. This on
   She was, of course, referring to Soujyuro's earlier comment.
   It was her way of testing the boy who implied that living in this mansion seemed safe.
 (Suddenly trapping him in a bottle and interrogating him is pretty ruthless, but even more worrisome is her attachment to this mansion.)
-  Then again, considering Aoko had invited  this witness to a house of mirrors for a fight to the death, she was in no position to criticize.
+  Then again, considering Aoko had invited this witness to a house of mirrors for a fight to the death, she was in no position to criticize.
   She would make sure Alice did not let her emotions get the best of her, but for now she was content to observe as a bystander.
 "..."
   After a moment, Alice's expression changed.
@@ -8196,7 +8196,7 @@ But just because we have an arrangement with the Association doesn't mean we're 
   ...Anyway, the attacks on us are a different story and have to do with the fact that we own land."
 "...By land, you mean this house?"
 "Oh, please. Just this house? Alice and I hold the rights to the entirety of Misaki City. We're administrators of the whole region."
-"Administrators? You own...  all the land in Misaki?!"
+"Administrators? You own... all the land in Misaki?!"
   Dazzled, Soujyuro looked away.
   He was sure he could see a halo of light around Aoko.
   He had only been renting an apartment for two weeks, but he was already aware of how magnificent the prospect of owning land in the city might be.
@@ -8347,7 +8347,7 @@ Aoko despised wasted action, so it was natural for her to expect the same frugal
   About your room, it's up on the third floor. There's a set of stairs on the far side of the second floor hall, so use those. Also, this is not a dorm, so you're free to spend your time however you want.
   But whatever you do, do not go into the west wing. I rent the east wing, so it should be relatively safe in comparison, but still, it's generally safer to not wander around.
 In other words, the safest places for you are your room and the drawing room."
-"W-Wait, is that  really all you're going to tell me about the mansion?!
+"W-Wait, is that really all you're going to tell me about the mansion?!
   Aozaki, that's messed up! That seems way more important to explain than magecraft!"
   He desperately called out to her as she began to leave the drawing room.
   Aoko could not help by pity Soujyuro.
@@ -9948,7 +9948,7 @@ I know it's a lot to ask, but is there a way I could live here without bothering
   She then used a concoction to fake her slumber and recreate the same scene as the previous day.
   That portion of her plan went well, but the rest had veered totally off course. It did not help to know her roommate had savored every moment of it from the other side of the wall, either.
   To make matters worse, Alice was frustrated at herself for letting such trivial matters bother her.
-  She  stared at the teacup still sitting on the floor.
+  She stared at the teacup still sitting on the floor.
   Her pale finger traced its cold rim.
 "It's as you said. He is harmless.
   ...For the time being."
@@ -10249,7 +10249,7 @@ Think about it. Even in a nice neighborhood where there isn't much crime, it onl
 "Her name was Martha.
   The last of her species that had once soared over North America, she would never fly free again, trapped forever in her cage.
   At the age of twenty nine she finally passed.
-  It happened at one o'clock on September 1st, 1914.
+  It happened at 1:00 PM on September 1st, 1914.
   The only case in all of Earth history where we know the exact moment a species went extinct."
   The story of five billion deaths had finally come to an end.
   The birds had been swallowed up by the machinations of human civilization.
@@ -10332,7 +10332,7 @@ Aren't you angry, as someone raised around nature in the mountains?"
 "MAYDAY! MAYDAY!
   Sling yer hook, boy!"
 "Owww!"
-  Before he could make another move
+  Before he could make another move,
  he felt something slam into the back of his head―a bright shock of blue.
   He knew what it was without looking.
   It could only be the mansion's blue robin.
@@ -11482,8 +11482,8 @@ But hey, I'll take that bet. I'm going to put it down here in the student counci
 'You should host a karaoke party.' 'Oh, get together some cute girls so we can all hang out together.'
   And then what happens? You all leave me to pay the bill! And when we went to go check out the girls in the tennis club, who caught all the heat for it? Me! You think I can't tell when I'm being used?"
 "What? You only figured that out now? Haha!"
-"Sorry Kinomi, but thanks to you I finally got a girlfriend!
-She always tells me, 'It could be worse, I could be dating Kinomi!'"
+"Sorry Kinomi, but thanks to you I finally got a girlfriend! She always tells me, 'It could be worse, I could be dating Kinomi!
+'"
 "Ugh! You guys are so lame!
   I don't need to know about that kinda shit!"
   Kinomi took his bat and swung it around as he chased after the boys in Class A. They seemed to be having fun running from him while sarcastically thanking him.
@@ -11542,8 +11542,8 @@ And hey, if we're short on cash, we can get some nice ladies to spend some money
 "I'm not talking about that. I meant at the entrance ceremony."
 "Oh, that!
   Well, I looked Aozaki up and down and I said,
-Wow, your knockers are HUGE!
-"
+'Wow, your knockers are HUGE!
+'"
   He let out a loud guffaw as he recalled his story. His lack of intelligence and propriety was truly remarkable.
 Or rather, mind-boggling.
   Nonetheless, Kinomi was now in high spirits after recalling this exciting memory.
@@ -11635,7 +11635,7 @@ Q: Define "pickup."
   The two were exhausted after quarreling about something one would think wasn't nearly as significant as magecraft.
 "Do you have enough energy left to cook dinner, Miss Aozaki?" Alice asked.
 "...Nah. It goes against my better nature, but let's just order takeout."
-  And  that had been her first time ordering from a soba noodle shop by phone.
+  And that had been her first time ordering from a soba noodle shop by phone.
   Their slovenly attitude toward household chores had only accelerated since then.
 "After that, I looked up everything I could about tea. I asked Alice a lot of questions, and had many heated debates which led to me becoming more of a black tea person.
   Up until middle school, I was more into coffee because of my older sister."
@@ -11679,7 +11679,7 @@ Q: Define "pickup."
   Apparently, the content had been a little too esoteric for Soujyuro.
 "...I knew this would happen.
   Sizuki probably has the worst memory in the universe."
-  She almost said he was better off dead, but  took a deep breath to avoid being hurtful.
+  She almost said he was better off dead, but took a deep breath to avoid being hurtful.
 "I'm sorry, Alice. I feel for you on this one.
   I've no idea how he can reduce our magecraft down to 'amazingly convenient.' If any other mage heard that, they'd faint from the pure insult of it."
   Aoko was exasperated;
@@ -13072,7 +13072,7 @@ A steal, right? Even with the egg on top it's still only sixty yen or so."
   Out of everything, that seemed to be what ate at Aoko the most.
   The stir-fried yaki-udon he had prepared previously had been very well received. It had even melted away Aoko's morning grumpiness with just one bite.
   However, Soujyuro had not seen fit to tell them that it was one of the only dishes in his limited repertoire.
-  For a bachelor, the ability to cook is as close to a superpower as one could  get.
+  For a bachelor, the ability to cook is as close to a superpower as one could get.
   Fifteen years into the future, it would likely become a highly desirable trait.
   Regardless, that misunderstanding had led Aoko and Alice to overestimate Soujyuro's culinary talents.
   Her ire finally made sense to Soujyuro.
@@ -13278,7 +13278,7 @@ If Aoko's weapon was surliness, Soujyuro's was blitheness.
 "Right here. See the indent on the side of the tape here? The 'tab' is this little plastic cover.
 If you snap this tab off, you can't record on this tape anymore.
   How can I explain this...? Think of it like a notebook for class.
-  It's like a sealant you spray over the page so it can't be erased. Think of it as  a physical barrier against common human error."
+  It's like a sealant you spray over the page so it can't be erased. Think of it as a physical barrier against common human error."
   She inserted the tape into the VCR, and handed the remote to Soujyuro.
   Just this small interaction used up a fair bit of Aoko's patience.
   Completely ignorant of Aoko's feelings, Soujyuro gleefully pressed the play button.
@@ -13620,7 +13620,7 @@ I was under the impression that living together was merely a facade, but they re
   Do I look like some old lady to you?"
   She snickered.
   Her disapproving glare melted into a teasing smile.
-  Of course, that wasn't true at all.  It would be more accurate to say she had the air of an older sister.
+  Of course, that wasn't true at all. It would be more accurate to say she had the air of an older sister.
   Or at least, that was what Soujyuro attempted to express with body language, to which she grinned smugly.
 "Very well. Let's do away with the formalities, shall we? They're beginning to bore me, anyway."
   Without making a sound, she took an effortless seat on the sofa,
@@ -14417,7 +14417,7 @@ Ahem..."
   Without stopping once, the mysterious gardener left the courtyard, puffing clouds of white breath.
   The area he left behind was spotless.
 "Has he done this before?"
-  Alice muttered after scanning over his work.
+  Aoko muttered after scanning over his work.
   A stalwart, Soujyuro worked confidently and ceaselessly.
   She was impressed, like she was watching a scene from a great movie, but before long she grew irked. Why would he waste his energy like that, she thought.
   Alice looked at the clock.
@@ -14739,7 +14739,7 @@ I'm not needed anymore."
   Perhaps it was howling at the moon.
   The howl reached deeper into the night than expected. A wolf, maybe?
   The phone rang.
-  It was perhaps the first time it had hung since Soujyuro  moved into the mansion.
+  It was perhaps the first time it had hung since Soujyuro moved into the mansion.
   Hesitantly, he picked up the receiver and brought it to his ear.
   He heard nothing.
   He felt he had to say something, but could not think what.
@@ -14899,7 +14899,7 @@ Her insanity knew no bounds.
   On the surface they're regular Mystic Eyes, only their volume is infinite.
 No matter how much magical energy an opponent uses to resist them, they will simply multiply the energy needed to bind them."
   She wielded power without limit to disable an opponent.
-  Once one was  caught in them, one was chained to the concept of infinity.
+  Once one was caught in them, one was chained to the concept of infinity.
   Projection-type eyes had a fatal flaw: their firepower and formulae were insignificant compared to the great artillery of incanted spells. But Touko had torn down that conventional wisdom with brute strength.
   If the gun was a pea-shooter, she simply needed to bring more guns.
   A 9-millimeter bullet could never destroy a fortress... unless one threw a fortress' mass of bullets at it.
@@ -15236,7 +15236,7 @@ The disgrace from the kiss was greater than the pain she felt in her body.
   Her tone had not changed.
   She sounded as cordial as before.
   Even so, as soon as Soujyuro heard Alice's name, a chill ran up his spine.
-"Well, right now, she's in bad shape. She can barely walk, in fact. And if she uses any crests, they'll tear her to pieces. Oh, and those broken bones..  ouch.
+"Well, right now, she's in bad shape. She can barely walk, in fact. And if she uses any crests, they'll tear her to pieces. Oh, and those broken bones... ouch.
   At any rate, she could lose consciousness any time. Not great news with all those scary stray dogs around her.
   If you ask me, she has about ten minutes before she's nothing but a pile of bones."
   She spoke as if she was telling a joke.
@@ -15504,7 +15504,7 @@ If Aoko is still alive, do not let her heart stop."
 "...Hm."
   While Soujyuro had seen people riding tandem and was confident he could imitate them, he still wasn't quite certain he could trust a bicycle with his life.
   Moreover, its frame was so light, he was unsure it could support both their weights.
-"Wait,  you mean you want to ride on the back!?"
+"Wait, you mean you want to ride on the back!?"
 "...
 If it's too much, then I don't need your help."
   Alice turned away as if to snub him, then began walking.
@@ -15819,7 +15819,7 @@ Is this true?"
   Although Aoko did notice a glimpse of concern in her eyes.
 "You haven't slept, Alice. I can tell from your poor complexion."
 "I tried. But I can't until the substance Touko made me swallow leaves my system.
-  I suppose my lukewarm discomfort is  a fart in a windstorm compared to what you're going through."
+  I suppose my lukewarm discomfort is a fart in a windstorm compared to what you're going through."
   Alice's uncharacteristically vulgar comment helped Aoko feel a little more like her usual self.
   She felt reassured having a comrade-in-arms by her side instead of a concerned neighbor.
 "So, she got you too.
@@ -15953,7 +15953,7 @@ After dealing with us, wiping him out should have been a piece of cake."
   Despite the crests easing the pain a little, she still hurt enough to want to kill that wolf a hundred times over.
 "...If all sigils have been broken,
   Misaki City's leylines are wide open.
-  We thought we had the edge of having the big picture of the area, but if Touko's known for  awhile, then she's a step ahead of us.
+  We thought we had the edge of having the big picture of the area, but if Touko's known for awhile, then she's a step ahead of us.
   Let's be real. How long do you think it'll take her to transfer dominion rights?"
 "For Touko, it won't even take her two days.
   She has no choice but to wait for the land itself to restore the sigils.
@@ -16044,7 +16044,7 @@ Can we talk for a bit?"
 "So, what do you want to ask me?"
   Aoko spoke energetically in an attempt to distract from her weakened appearance.
   Naturally, she knew she was fooling no one.
-"You really are strong, Aozaki.  I'm relieved to see that you're okay."
+"You really are strong, Aozaki. I'm relieved to see that you're okay."
   Soujyuro said, nodding in admiration.
   Aoko shot him an unimpressed look in response to the unwanted praise.
 "...
@@ -16769,7 +16769,7 @@ Could he help? Would he expose Aoko and Alice to more danger? All such doubts ha
   "That it must be too terrifying to use," Touko finished in her head.
   She stopped short of voicing it, and chuckled at her emotional outburst.
 "Sure, I can't even imagine what it must be.
-  Still, this changes nothing. Whatever sort of miraculous Mystic her Magic is,  as long as she remains a mage, she can't win."
+  Still, this changes nothing. Whatever sort of miraculous Mystic her Magic is, as long as she remains a mage, she can't win."
   With those words, Beo's master walked out of the room,
   emphasizing that his role in all this was to face Aoko *only* at that very moment.
 "True Magic, huh...?"
@@ -17082,7 +17082,7 @@ I wish for nothing.
   Only to fuse with the consciousness
                           that hurtles backward in time to zero.
   This sound...
-  The bitter, sad meaninglessness pulls me by my  hair,
+  The bitter, sad meaninglessness pulls me by my hair,
                       but I have to resist.
   The red ghost was always going to be my biggest hurdle.
                                 
@@ -17114,7 +17114,7 @@ That is your everything.
  I want nothing.
   A pure, obedient heart.
                 /That's why...
- ...you get nothing.
+ you get nothing.
   A life of falsehood, led by affirmation.
 "...This is ridiculous."
   My legs move toward the future. But they stop.
@@ -17768,7 +17768,7 @@ If you ever show your face around here again, you'll turn into a frog."
   Smiling as if they had just arranged to eat Chinese food tomorrow night, Aoko walked toward Touko.
 "W-Wait...!
   Who taught you how to do something like that?!"
-"My mentor was Alice, of course.  She always was an odd duck, wouldn't you agree?"
+"My mentor was Alice, of course. She always was an odd duck, wouldn't you agree?"
   The elder Aozaki sister's brow knitted so hard it could have produced a sweater.
   Perhaps this is why her sister would stay a novice forever.
 "Soujyuro, get out of here.
@@ -17974,7 +17974,7 @@ Unfortunately, our super-boring family only had the pepperoni."
   It was the tragedy of living in the countryside.
   Misaki, which had only recently gotten a conveyor belt sushi restaurant, would not see a pizzeria for another two years.
 "Then when I got home, hungry and tired...
-...my damn sister waved at me, all 'Welcome back!' with a big slice of pizza hanging out of her stupid face!
+my damn sister waved at me, all 'Welcome back!' with a big slice of pizza hanging out of her stupid face!
   She was like, 'I tried using rice crackers as a base.'
   When I looked outside, three chickens and one cow were gone. That's when I realized she had no concept of the value of money, hard work, or fairness!"
   Alice agreed that was pretty crazy.
@@ -18310,7 +18310,7 @@ You... numbskull..."
   Seeing his prey's reaction satisfied the werewolf, and his maw twisted into a satisfied grin.
   He was a strange one, this guy, but meat was meat.
   However...
-...the beast's arrogance was short lived.
+the beast's arrogance was short lived.
   The prey breathed a sigh of exasperation before speaking.
 "You really are a dog."
 "..."
@@ -18656,7 +18656,7 @@ Or rather, he was baited into doing so.
   The boy's strike to the heart was not an attempt to kill Beo;
   it was designed to create a weakness in something that had none.
   The elbow attack took advantage of that break in Beo's invulnerability.
-(Laughably,  it wasn't even a surprise attack.
+(Laughably, it wasn't even a surprise attack.
   With Beo's reflexes, he should've been able to react.
   But he didn't even realize he was being attacked.
 How do you teach that even something non-threatening can be a threat?)
@@ -21833,7 +21833,7 @@ There wasn't even a breeze.
 "Brrr. It feels colder here than it does outside."
 "Yeah. Let's move to the drawing room."
 "I agree, but...
-...Ah well, Soujyuro's business is Soujyuro's business. I was going to wait for him, but there's probably no need."
+Ah well, Soujyuro's business is Soujyuro's business. I was going to wait for him, but there's probably no need."
 "Sizuki was outside?"
 "Yeah, cutting the grass near the road. He was going at it hard, like he's expecting royalty."
 "..."
@@ -22748,7 +22748,7 @@ Blargh."
   Raise your hand if you think we should stay in our rooms until morning."
   I raised my hand.
   In favor were... Aozaki, Sister Yuika, Sizuki, and...
- ...Beo, who voted along with Sizuki.
+ Beo, who voted along with Sizuki.
   Those against were Ritsuka, Father Eiri, Tsukiji, and Miss Kuonji.
   With Beo as the tiebreaker, our side won.
 "That settles it. Everyone go to your rooms, lock them, and don't leave until morning.
@@ -23371,7 +23371,7 @@ And he had a rose in his mouth―"
   I called out into the void of the west wing, but got no response.
   I was alone.
   I headed down to the basement where Aozaki was confined,
-  down a  narrow staircase to a door.
+  down a narrow staircase to a door.
   The padlock had been broken clean off from the outside.
 "...Aozaki?"
   I braced myself for whatever was to come, and opened the door.
@@ -23683,7 +23683,7 @@ but rather who *could have* committed the murders.
   This one didn't matter, either.
   The seventh murder: the elder Aozaki's death by alcohol poisoning.
   This might actually have been the first murder in the timeline. We could exclude...
- ...maybe only Miss Kuonji, barely.
+ maybe only Miss Kuonji, barely.
   That's everything I knew.
   Now it came down to simple process of elimination.
   Who was the invisible killer who made everyone laugh?
@@ -23895,7 +23895,7 @@ Besides, if we need to sit down, we can just sit on Ritsuka."
   You should be nicer to your big sister!"
   Let's just call these guys "Team Church."
   Miss Kuonji led Father Eiri and Yuika into the drawing room.
-  Father Eiri looked  like he was enjoying himself.
+  Father Eiri looked like he was enjoying himself.
   He was always so laid back, with a permanent smile on his face. It was hard to tell how he really felt about being here.
   Sister Yuika was clearly unhappy.
   Then again, like Father Eiri, her expression rarely changed, so who knew how she really felt?

@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 import utils.config_importer as conf
-from utils.images import backgrounds, buttons, captions, chapter_titles, map_labels, ploy, ploy_arc_titles, text_boxes
+from utils.images import backgrounds, buttons, captions, chapter_titles, help_words, map_labels, ploy, ploy_arc_titles, text_boxes
 from utils.images.game import GameImage
 
 TEXTS = 'sources/image-texts.json'
@@ -34,6 +34,8 @@ EDITS = {
 	'archive_chapters': captions.glow_caption,
 	'glow_buttons': captions.glow_buttons,
 	'glow_tabs': buttons.glow_tabs,
+	'tab_grid': buttons.tab_grid,
+	'help_words': help_words.help_words,
 	'option_labels': captions.option_labels,
 	'deduction_captions': captions.glow_caption,
 	'quote': captions.quote,

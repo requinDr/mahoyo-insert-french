@@ -21,7 +21,7 @@ def compile_dll(output: Path, build: Path):
 	if not vs:
 		raise FileNotFoundError("Visual Studio C++ tools not found")
 	vcvars = Path(vs) / "VC" / "Auxiliary" / "Build" / "vcvars64.bat"
-	command = (f'call "{vcvars}" >nul && cl /nologo /O2 /W4 /WX /MT /LD "{NATIVE_DIR / "version.c"}" '
+	command = (f'call "{vcvars}" >nul && cl /nologo /utf-8 /O2 /W4 /WX /MT /LD "{NATIVE_DIR / "version.c"}" '
 		f'/link /DEF:"{NATIVE_DIR / "version.def"}" user32.lib '
 		f'/IMPLIB:"{build / "version.lib"}" /OUT:"{output}"')
 	result = subprocess.run(command, shell=True, capture_output=True, text=True, cwd=build)

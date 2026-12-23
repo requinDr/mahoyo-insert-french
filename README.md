@@ -19,7 +19,7 @@ Steam n'est remplacé) et un `LISEZMOI.txt` pour les joueurs :
 
 | Fichier | Rôle |
 |---|---|
-| `data00999.hfa` | Archive française : `script_text_fr.ctd`, images `*_fr.cbg`, polices `FONT_fr_*` / `Font040*`, textes système `TEXT5_fr.csv`, textes de la présence Discord `discord_fr.txt`. Le jeu charge automatiquement tout `data0????.hfa`. |
+| `data00999.hfa` | Archive française : `script_text_fr.ctd`, images `*_fr.cbg`, polices `FONT_fr_*` / `Font090*`, textes système `TEXT5_fr.csv`, textes de la présence Discord `discord_fr.txt`. Le jeu charge automatiquement tout `data0????.hfa`. |
 | `version.dll` | Chargée automatiquement par `WoH.exe`. Redirige en mémoire les ressources anglaises vers les françaises, fournit les textes système, corrige les retours à la ligne au milieu des mots accentués, ajoute « - Patch FR » au titre de la fenêtre et affiche le chapitre en cours sur Discord. |
 
 Pour désinstaller : supprimer ces deux fichiers.
@@ -30,13 +30,13 @@ l'option de lancement Steam `WINEDLLOVERRIDES="version=n,b" %command%` (expliqu�
 ## Sources
 
 - `sources/sources-fr`, `sources/sources-jp`, `sources/*.txt`, `sources/lignes_modifiees.csv` : traduction et alignement.
-- `sources/TEXT5.csv` : textes système (colonnes clé, ja, fr, zc, zt).
+- `sources/TEXT5.csv` : textes système (colonnes clé, ja, fr, zc, zt, ko).
 - `sources/assets-fr` : images françaises en PNG, nommées comme les ressources
   anglaises du jeu (`_en` → `_fr`), converties automatiquement en `.cbg` à la
   génération. Une image doit garder les dimensions et la disposition de l'originale
   (états normal/survolé…).
-- `sources/assets-fr/imgNNNN.png` : images communes à toutes les langues (4 bandes :
-  ja, en, zc, zt), dont seule la bande anglaise traduite est stockée (ou l'image entière pour une image
+- `sources/assets-fr/imgNNNN.png` : images communes à toutes les langues (5 bandes :
+  ja, en, zc, zt, ko), dont seule la bande anglaise traduite est stockée (ou l'image entière pour une image
   sans bandes de langues) ; le build la remet
   dans l'image d'origine et n'en garde que les tuiles modifiées. Elles gardent leur nom
   d'origine : `version.dll` reconstruit l'image et redirige l'entrée du jeu vers elle.
@@ -44,7 +44,7 @@ l'option de lancement Steam `WINEDLLOVERRIDES="version=n,b" %command%` (expliqu�
   certains effets (logo projeté sur un écran…), écrites par `generate_images.py` avec leur image.
 
 Les images encodées sont gardées dans `build/images` : seules les PNG modifiées sont réencodées.
-- `sources/fonts-fr` : polices françaises (atlas `FONT_fr_*.mzp`, tables `Font040*.ccit`).
+- `sources/fonts-fr` : polices françaises (atlas `FONT_fr_*.mzp`, tables `Font090*.ccit`).
 
 ## Images au texte dessiné
 

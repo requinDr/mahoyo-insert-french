@@ -2,7 +2,7 @@
 
 Two kinds of images:
 - shared by all languages (imgNNNN.mzp named by their number, or name.mzp named by name):
-  4 horizontal bands ja, en, zc, zt; the patch redraws the English one, saved alone (the
+  5 horizontal bands ja, en, zc, zt, ko; the patch redraws the English one, saved alone (the
   patch build puts it back into the original image);
 - English images (name_en.cbg, named by name): the whole image is redrawn, saved as name_fr.
 """
@@ -73,12 +73,12 @@ class GameImage:
 		self.pixels[self.target_band * self.height:(self.target_band + 1) * self.height] = value
 
 	def language_variants(self) -> list[np.ndarray]:
-		"""The same English image in the other languages (name_ja, name_zc, name_zt), as float
+		"""The same English image in the other languages (name_ja, name_zc, name_zt, name_ko), as float
 		RGBA pixels: same drawing, other text."""
 		if self.shared:
 			raise ValueError(f'{self.name}: shared image, its languages are its bands')
 		return [np.array(decode_cbg(_read(f'{self.name}_{language}.cbg')).convert('RGBA')).astype(float)
-		        for language in ('ja', 'zc', 'zt')]
+		        for language in ('ja', 'zc', 'zt', 'ko')]
 
 	def ink_bounds(self, alpha: float) -> tuple[int, int]:
 		"""Right and bottom edges of the area used by the text of all the languages."""

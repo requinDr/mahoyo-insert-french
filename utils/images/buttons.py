@@ -43,6 +43,19 @@ def _erase_cell(cell, text):
 	return clean
 
 
+def _glow(original, clean, letters):
+	"""Color, blur and strength of the glow around light letters (None without a glow),
+	measured as an opacity of its color over the background."""
+	gain = _light(original) - _light(clean)
+	around = ring(letters, 1, 12) & (gain > 15)
+	if around.sum() <= 50:
+		return None
+	color = np.median(original[around & (gain > np.percentile(gain[around], 75))][:, :3], 0)
+	span = np.maximum(color.sum() - _light(clean), 1)
+	opacity = np.clip(gain / span, 0, 1)
+	return color, *fit_blur(letters, opacity, ring(letters, 1, 12), np.arange(1.0, 8.0, 0.5))
+
+
 def _label(original, clean, text):
 	"""One cell redrawn: the new label with the color (light or dark) and the glow of the
 	English one."""
@@ -65,14 +78,10 @@ def _label(original, clean, text):
 	layer = TextLayer(original.shape[1], original.shape[0])
 	layer.paste_centered(mask, offset, center, baseline)
 	alpha = layer.alpha()
-	# glow: the English one around its letters, as an opacity of its color over the background
-	around = ring(letters, 1, 12) & (gain > 15)
 	result = clean
-	if not dark and around.sum() > 50:
-		color = np.median(original[around & (gain > np.percentile(gain[around], 75))][:, :3], 0)
-		span = np.maximum(color.sum() - _light(clean), 1)
-		opacity = np.clip(gain / span, 0, 1)
-		sigma, strength = fit_blur(letters, opacity, ring(letters, 1, 12), np.arange(1.0, 8.0, 0.5))
+	glow = None if dark else _glow(original, clean, letters)
+	if glow:
+		color, sigma, strength = glow
 		result = over(result, color, blur(alpha, sigma, strength))
 	return over(result, np.median(original[letters][:, :3], 0), alpha)
 
@@ -95,4 +104,57 @@ def glow_tabs(image: GameImage, config: dict):
 				found = np.abs(_light(original[cell]) - np.median(_light(original[cell])[inner])) > 60
 			clean = _erase_cell(original[cell], found)
 			result[cell] = _label(original[cell], clean, label)
+	image.target = result
+
+
+def tab_grid(image: GameImage, config: dict):
+	"""Tabs of a menu: identical buttons, one per column, one state per row. The game swaps
+	the rows on hover: the labels share one size and letter spacing, and each keeps the same
+	place in every state.
+	config: {"texts": label of each column, "states": number of rows, "left": x of the first
+	column, "pitch": [width, height] of a cell} (px)."""
+	columns, (width, height) = len(config['texts']), config['pitch']
+	boxes = [[(slice(row * height, (row + 1) * height),
+	           slice(config['left'] + column * width, config['left'] + (column + 1) * width))
+	          for column in range(columns)] for row in range(config['states'])]
+	original = image.target
+	sources = [original] + image.language_variants()
+	# the button alone: at every pixel, the darkest of all the copies (no text there)
+	clean = []
+	for row in boxes:
+		copies = np.array([source[cell] for source in sources for cell in row])
+		light = _light(copies)
+		button = np.take_along_axis(copies, np.argmin(light, 0)[None, ..., None], 0)[0]
+		# where most labels overlap, some glow is left. The gloss only fades from left to right:
+		# whatever is brighter than the button on its left is glow
+		covered = (light > light.min(0) + 25).mean(0) > 0.7
+		rows, cols = np.flatnonzero(covered.any(1)), np.flatnonzero(covered.any(0))
+		inside = (slice(rows[0] - GLOW, rows[-1] + GLOW), slice(cols[0] - 2 * GLOW, cols[-1] + 2 * GLOW))
+		faded = np.minimum.accumulate(button[inside], 1)
+		button[inside] = ndimage.gaussian_filter(faded, (0, 4, 0), mode='nearest')
+		clean.append(button)
+	# the first English label, in every state, gives the style
+	english = [original[row[0]] for row in boxes]
+	letters = [(_light(e) - _light(c) > 0.5 * (_light(e) - _light(c)).max()) & (_light(e) > 600)
+	           for e, c in zip(english, clean)]
+	caps, baselines = zip(*(first_letter(mask) for mask in letters))
+	cap, baseline = float(np.median(caps)), float(np.median(baselines))
+	button = np.flatnonzero(clean[0][..., 3].mean(0) > 0.5 * clean[0][..., 3].mean(0).max())
+	center = (button[0] + button[-1] + 1) / 2
+	_, _, lines = fit_lines(config['texts'], 'helvetica', size_for_height('helvetica', cap), letters[0], cap,
+	                        len(button) - 2 * MARGIN, config.get('spacing'))
+	alphas = []
+	for mask, offset in lines:
+		layer = TextLayer(width, height)
+		layer.paste_centered(mask, offset, center, baseline)
+		alphas.append(layer.alpha())
+	result = original.copy()
+	for row, e, c, mask in zip(boxes, english, clean, letters):
+		glow = _glow(e, c, mask)
+		for cell, alpha in zip(row, alphas):
+			drawn = c
+			if glow:
+				color, sigma, strength = glow
+				drawn = over(drawn, color, blur(alpha, sigma, strength))
+			result[cell] = over(drawn, np.median(e[mask][:, :3], 0), alpha)
 	image.target = result

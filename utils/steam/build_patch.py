@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from utils.steam import discord, hidden_scene, line_breaks
+from utils.steam import discord, help_bar, hidden_scene, line_breaks
 from utils.steam.cbg import encode_cbg
 from utils.steam.hfa import find_in_archives, read_hfa, write_hfa
 from utils.steam.menu_cursors import DATA_PATCHES_ENTRY, data_patches
@@ -20,9 +20,9 @@ DLL_NAME = "version.dll"
 TEXT5_ENTRY = "TEXT5_fr.csv"  # name expected by native/version.c
 # Steam archives holding the images, fonts and texts specific to English
 ENGLISH_ARCHIVES = ("data00000.hfa", "data00100.hfa")
-# An image shared by all languages is made of horizontal bands ja, en, zc, zt; its PNG holds
+# An image shared by all languages is made of horizontal bands ja, en, zc, zt, ko; its PNG holds
 # only the English band, redrawn
-LANGUAGE_BANDS = 4
+LANGUAGE_BANDS = 5
 ENGLISH_BAND = 1
 # Built from native/version.c (see native/build_dll.py)
 DLL_PATH = Path(__file__).resolve().parents[2] / "native" / "version.dll"
@@ -39,7 +39,7 @@ def french_name(name: str) -> str | None:
 		return SHARED_NAMES[name]
 	new = re.sub(r"_en(?=[_.])", "_fr", name)
 	if new.startswith("Font010"):
-		new = "Font040" + new[7:]
+		new = "Font090" + new[7:]  # the game uses 00 (ja) to 04 (ko)
 	return new if new != name else None
 
 
@@ -122,12 +122,13 @@ def build_archive(lines: list[str], titles_csv: str, images_dir: str, fonts_dir:
 
 	with open(titles_csv, encoding="utf-8", newline="") as f:
 		rows = list(csv.reader(f))
-	if not rows or any(len(row) != 5 for row in rows):
-		raise ValueError(f"{titles_csv} must have 5 columns: key, ja, fr, zc, zt")
+	if not rows or any(len(row) != 6 for row in rows):
+		raise ValueError(f"{titles_csv} must have 6 columns: key, ja, fr, zc, zt, ko")
 	titles = io.StringIO(newline="")
 	csv.writer(titles, lineterminator="\r\n").writerows(rows)
 	files[TEXT5_ENTRY] = titles.getvalue().encode("utf-8")
-	files[DATA_PATCHES_ENTRY] = data_patches(images_dir) + line_breaks.data_patches() + hidden_scene.data_patches()
+	files[DATA_PATCHES_ENTRY] = (data_patches(images_dir) + help_bar.data_patches() + line_breaks.data_patches()
+	                             + hidden_scene.data_patches())
 	files.update(hidden_scene.files(game_dir))
 	files[discord.ENTRY] = discord.presence_table(game_dir, titles_csv, exclude=ARCHIVE_NAME)
 

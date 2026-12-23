@@ -12,7 +12,7 @@ script_source_indent = 'sources/script_text_en.txt'
 csv_input = 'sources/lignes_modifiees.csv'
 # Replacements applied last to the whole script (\uXXXX accepted for invisible characters)
 replacements_csv = 'sources/remplacements.csv'
-exe_titles_file = 'sources/TEXT5.csv'  # system texts: key, ja, fr, zc, zt
+exe_titles_file = 'sources/TEXT5.csv'  # system texts: key, ja, fr, zc, zt, ko
 images_folder = 'sources/assets-fr'
 fonts_folder = 'sources/fonts-fr'
 readme = 'sources/LISEZMOI.txt'
