@@ -19,6 +19,9 @@ from utils.steam.cbg import decode_cbg
 from utils.steam.hfa import archive_names, find_in_archives
 from utils.steam.mzp import decode_mzp
 
+# ja, en, zc, zt: the pixels of the Korean band differ slightly
+COMPARED_BANDS = 4
+
 
 def _find(name: str) -> bytes | None:
 	return find_in_archives(conf.game_folder, name, exclude=ARCHIVE_NAME)
@@ -62,7 +65,8 @@ class GameImage:
 
 	@property
 	def bands(self) -> list[np.ndarray]:
-		return [self.band(i) for i in range(self.band_count)]
+		"""The bands compared with each other (see COMPARED_BANDS)."""
+		return [self.band(i) for i in range(min(self.band_count, COMPARED_BANDS))]
 
 	@property
 	def target(self) -> np.ndarray:
@@ -81,7 +85,7 @@ class GameImage:
 		        for language in ('ja', 'zc', 'zt', 'ko')]
 
 	def ink_bounds(self, alpha: float) -> tuple[int, int]:
-		"""Right and bottom edges of the area used by the text of all the languages."""
+		"""Right and bottom edges of the area used by the text of the compared languages."""
 		masks = [band[..., 3] > alpha for band in self.bands]
 		return (max(np.flatnonzero(m.any(0))[-1] for m in masks),
 		        max(np.flatnonzero(m.any(1))[-1] for m in masks))
