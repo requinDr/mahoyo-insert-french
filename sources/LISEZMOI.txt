@@ -8,9 +8,6 @@ Copier version.dll et data00999.hfa dans le dossier du jeu, à côté de WoH.exe
 Lancer ensuite le jeu normalement depuis Steam.
 
 Dans les paramètres du jeu (Paramètres des Textes > Langue), choisir « Français ».
-Le titre de la fenêtre se termine par « - Patch FR » quand le patch est actif.
-
-Aucun fichier du jeu n'est modifié.
 
 Linux / Steam Deck (Proton)
 ---------------------------
@@ -33,7 +30,13 @@ Supprimer version.dll et data00999.hfa : le jeu redevient anglais.
 
 Crédits
 -------
-- Traduction française : https://github.com/IDerr/mahoyo-french
-- loicfr, pour son travail sur les outils du remaster et l'ajout de glyphes aux polices : https://github.com/loicfrance/mahoyo_tools
-- requindr, pour le portage des scripts et l'édition d'images
-- Valkujo, pour l'édition d'images
+- Traduction française : Équipe Moontrad
+    - Traduction : Naoyrig
+    - Relecture : Caster, Naoyrig
+    - Outils, Programmation (version PC 2012) : IDerr (https://github.com/IDerr/mahoyo-french)
+    - Remerciements spéciaux : Nodamin, Atlas, N-harmonia, Elfy, Yokathaking, Shipanda
+- Portage Steam :
+    - Adaptation : Caster
+    - Édition d'images : requinDr, Loicfr, Valkujo
+    - Relecture : Caster, requinDr,
+    - Outils, Programmation : Loicfr (https://github.com/loicfrance/mahoyo_tools), requinDr
