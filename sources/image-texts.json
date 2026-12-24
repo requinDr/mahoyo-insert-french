@@ -293,7 +293,7 @@
 		"conf_stxt2": {"texts": ["Lent", "Rapide"], "rows": 2}
 	},
 	"glow_buttons": {
-		"archive_back": {"text": "Retour", "states": 4}
+		"archive_back": {"text": "Retour", "states": 4, "pitch": 288}
 	},
 	"deduction_captions": {
 		"1961": "Impossible de le démasquer sans preuve",

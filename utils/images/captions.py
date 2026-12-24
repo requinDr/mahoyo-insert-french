@@ -36,34 +36,21 @@ def _small_end(core, cap):
 	return max(h for _, _, h in small), small[-1][0] - parts[-1][1]
 
 
-def _glow_line(band, text, right, spacing=None, align='center'):
-	"""Band redrawn with one line, placed like its English line, with a glow; size, letter
-	spacing, colors and opacity of the letters and of the glow are the English ones.
-	right: right edge of the area the line must stay in.
-	spacing: letter spacing in font sizes (measured on the English line by default).
-	align: 'center' (default), 'left' or 'right': what the line keeps of the English one,
-	its center or its left or right edge.
-	Returns the band and the letter spacing used."""
-	alpha = band[..., 3]
-	strongest = alpha.max()
-	# letters, possibly half transparent (inactive buttons): the most opaque pixels
-	core = alpha >= 0.94 * strongest
-	core &= band[..., 0] >= 0.5 * np.percentile(band[core][:, 0], 90)
-	# their color: the lightest of them (a strong glow is opaque too, but darker)
-	light = band[..., :3].sum(-1)
-	letter_color = np.median(band[core & (light >= np.percentile(light[core], 75))][:, :3], 0)
+def _layout(band, core, text, right, spacing, align):
+	"""Opacity of the line of _glow_line, sized and placed like the English one (core: its
+	letters)."""
 	cap, baseline = first_letter(core)
 	xs = np.flatnonzero(core.any(0))
 	center = (xs[0] + xs[-1]) / 2
-	glow = np.flatnonzero((alpha > 0).any(0))  # room left for the glow at the edges
+	glow = np.flatnonzero((band[..., 3] > 0).any(0))  # room left for the glow at the edges
 	limit = {'center': 2 * min(center, right - center),  # inside the original area
 	         'left': right - (glow[-1] - xs[-1]) - xs[0],
 	         'right': xs[-1] - (xs[0] - glow[0])}[align]
 	small_text = text.get('small') if isinstance(text, dict) else None
 	main_text = text['text'] if isinstance(text, dict) else text
 	if small_text is None:
-		font, tracking, [(mask, offset)] = fit_lines([main_text], 'helvetica', size_for_height('helvetica', cap), core, cap,
-		                                          limit, spacing)
+		_, _, [(mask, offset)] = fit_lines([main_text], 'helvetica', size_for_height('helvetica', cap), core, cap,
+		                                   limit, spacing)
 		half = mask.shape[1] / SS / 2
 		pieces = [(mask, offset, {'center': 0.0, 'left': xs[0] + half - center, 'right': xs[-1] + 1 - half - center}[align])]
 	else:
@@ -84,14 +71,36 @@ def _glow_line(band, text, right, spacing=None, align='center'):
 	layer = TextLayer(band.shape[1], band.shape[0])
 	for mask, offset, shift in pieces:
 		layer.paste_centered(mask, offset, center + shift, baseline)
-	letters = layer.alpha()
+	return layer.alpha()
+
+
+def _glow_line(band, text, right, spacing=None, align='center', letters=None):
+	"""Band redrawn with one line, placed like its English line, with a glow; size, letter
+	spacing, colors and opacity of the letters and of the glow are the English ones.
+	right: right edge of the area the line must stay in.
+	spacing: letter spacing in font sizes (measured on the English line by default).
+	align: 'center' (default), 'left' or 'right': what the line keeps of the English one,
+	its center or its left or right edge.
+	letters: opacity of the line already drawn (returned by a previous call), to reuse as is:
+	only the colors and the glow are then measured on the band.
+	Returns the band and the opacity of the letters."""
+	alpha = band[..., 3]
+	strongest = alpha.max()
+	# letters, possibly half transparent (inactive buttons): the most opaque pixels
+	core = alpha >= 0.94 * strongest
+	core &= band[..., 0] >= 0.5 * np.percentile(band[core][:, 0], 90)
+	# their color: the lightest of them (a strong glow is opaque too, but darker)
+	light = band[..., :3].sum(-1)
+	letter_color = np.median(band[core & (light >= np.percentile(light[core], 75))][:, :3], 0)
+	if letters is None:
+		letters = _layout(band, core, text, right, spacing, align)
 	opacity = alpha / strongest
 	glow = (alpha > 0.04 * strongest) & (alpha < 0.47 * strongest) & ~ndimage.binary_dilation(core, iterations=2)
 	result = np.zeros_like(band)
 	if glow.sum() > 0.5 * core.sum():  # no glow: only the antialiasing of the letters
 		effect = blur(letters, *fit_blur(core, opacity, ring(core, 1, 25)))
 		result = over(result, np.median(band[glow][:, :3], 0), effect * strongest / 255)
-	return over(result, letter_color, letters * strongest / 255), tracking / font.size
+	return over(result, letter_color, letters * strongest / 255), letters
 
 
 def glow_caption(image: GameImage, text):
@@ -104,16 +113,16 @@ def glow_caption(image: GameImage, text):
 
 
 def glow_buttons(image: GameImage, config: dict):
-	"""Button whose states (normal, hovered…) are side by side in equal cells, each a line
-	with a glow: config {"text": …, "states": number of cells}. The letter spacing is
-	measured on the first state (a strong glow merges the letters) and kept for all."""
-	width = image.width // config['states']
+	"""Button whose states (normal, hovered…) are side by side, each a line with a glow. The
+	game swaps the states on hover: the line is drawn once, from the first one, and keeps the
+	same size and place in all of them; only the colors and the glow change.
+	config: {"text": …, "states": number of cells, "pitch": width of a cell (px)}."""
+	width = config['pitch']
 	result = image.target.copy()
-	spacing = None
+	letters = None
 	for i in range(config['states']):
 		cell = result[:, i * width:(i + 1) * width]
-		cell[:], measured = _glow_line(cell.copy(), config['text'], width, spacing)
-		spacing = measured if spacing is None else spacing
+		cell[:], letters = _glow_line(cell.copy(), config['text'], width, letters=letters)
 	image.target = result
 
 
